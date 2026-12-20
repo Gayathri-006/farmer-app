@@ -1,24 +1,34 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
-import { api, type Farmer } from '../api'
+import { api, imgUrl, type Farmer } from '../api'
 import { go, href } from '../router'
+import { area, Badge, type Land } from '../lands'
 import { Alert, card, Icon, inputStyle, PageTitle, primary, secondary, Spinner } from '../ui'
+import { Avatar, Hero } from '../brand'
 
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
 
-export const th = 'whitespace-nowrap bg-[#eef2e7] px-4 py-3 text-left text-xs font-bold tracking-wide text-pine uppercase'
+export const th = 'whitespace-nowrap bg-forest px-4 py-3 text-left text-xs font-bold tracking-wide text-white uppercase'
 export const td = 'px-4 py-3 text-sm'
 
 /** Reusable farmer table. Clicking a row opens the farmer's detail page. */
 export function FarmersTable({ rows, compact }: { rows: Farmer[]; compact?: boolean }) {
   if (rows.length === 0) return <div className={`${card} px-6 py-14 text-center text-muted`}>No farmers found.</div>
-  return <div className={`${card} overflow-x-auto`}>
+  return <>
+    <ul className="stagger grid gap-3 md:hidden" aria-label="Farmers">
+      {rows.map(f => <li key={f.farmerId}><a href={href('/farmers/' + f.farmerId)} className={`${card} block p-4 transition active:scale-[.985] hover:bg-[#f3f9ef]`}>
+        <div className="flex items-start justify-between gap-3"><div className="flex min-w-0 items-center gap-3"><Avatar name={f.fullName} size={44} src={imgUrl(f.photoUrl)}/><div className="min-w-0"><p className="tabular text-xs font-extrabold tracking-wider text-green">{f.farmerId}</p><p className="truncate text-base font-extrabold">{f.fullName}</p></div></div><Badge>{f.primaryCrop}</Badge></div>
+        <p className="tabular mt-2 text-sm text-muted">{f.mobile}</p>
+        <p className="mt-1 flex items-center justify-between gap-3 text-sm"><span className="flex min-w-0 items-center gap-1.5"><Icon name="map" size={14}/><span className="truncate">{f.village}, {f.district}</span></span><span className="tabular shrink-0 font-bold text-forest">{f.landHolding} acres</span></p>
+      </a></li>)}
+    </ul>
+    <div className={`${card} hidden overflow-x-auto md:block`}>
     <table className="w-full min-w-[860px] border-collapse">
       <thead><tr>
         <th className={th}>Farmer ID</th><th className={th}>Name</th><th className={th}>Mobile</th><th className={th}>Village</th>
         <th className={th}>District</th><th className={th}>State</th><th className={th}>Primary Crop</th>
         <th className={`${th} text-right`}>Land (acres)</th>{!compact && <th className={th}>Registered</th>}<th className={th}><span className="sr-only">Actions</span></th>
       </tr></thead>
-      <tbody>{rows.map(f => <tr key={f.farmerId} onClick={() => go('/farmers/' + f.farmerId)} className="cursor-pointer border-t border-line transition-colors hover:bg-[#f6f8f1]">
+      <tbody>{rows.map(f => <tr key={f.farmerId} onClick={() => go('/farmers/' + f.farmerId)} className="cursor-pointer border-t border-line transition-colors hover:bg-[#f1f8ec]">
         <td className={`${td} tabular font-bold text-pine`}>{f.farmerId}</td>
         <td className={`${td} font-semibold`}>{f.fullName}</td>
         <td className={`${td} tabular`}>{f.mobile}</td>
@@ -28,7 +38,8 @@ export function FarmersTable({ rows, compact }: { rows: Farmer[]; compact?: bool
         <td className={td}><a href={href('/farmers/' + f.farmerId)} onClick={e => e.stopPropagation()} className="font-bold whitespace-nowrap text-pine hover:underline">View</a></td>
       </tr>)}</tbody>
     </table>
-  </div>
+    </div>
+  </>
 }
 
 /* ───────────── View all + search ───────────── */
@@ -87,7 +98,7 @@ export function Farmers({ query }: { query: URLSearchParams }) {
 /* ───────────── Individual farmer ───────────── */
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return <section className={`${card} p-5 sm:p-6`}>
-    <h2 className="mb-4 text-base font-bold text-pine">{title}</h2>
+    <h2 className="mb-4 text-base font-extrabold text-forest">{title}</h2>
     <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">{children}</dl>
   </section>
 }
@@ -97,22 +108,28 @@ const Item = ({ label, value, full }: { label: string; value: ReactNode; full?: 
 export function FarmerDetail({ id }: { id: string }) {
   const [f, setF] = useState<Farmer | null>(null)
   const [error, setError] = useState('')
-  useEffect(() => { api.get<Farmer>('/farmers/' + encodeURIComponent(id)).then(setF).catch(e => setError(e.message)) }, [id])
+  const [lands, setLands] = useState<Land[] | null>(null)
+  useEffect(() => {
+    api.get<Farmer>('/farmers/' + encodeURIComponent(id)).then(setF).catch(e => setError(e.message))
+    api.get<{ rows: Land[] }>(`/lands?farmerId=${encodeURIComponent(id)}&limit=100`).then(r => setLands(r.rows)).catch(() => setLands([]))
+  }, [id])
 
   return <div className="mx-auto w-full max-w-[1000px] space-y-6">
     <a href={href('/farmers')} className="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-pine hover:underline"><Icon name="back" size={18}/>Back to all farmers</a>
     {error && <Alert>{error}</Alert>}
     {!f && !error && <Spinner/>}
     {f && <>
-      <div className={`${card} flex flex-wrap items-center gap-5 border-[#d9e3d1] !bg-[#eef3e8] p-6`}>
-        <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-pine text-white"><Icon name="sprout" size={32}/></span>
-        <div className="min-w-0 flex-1">
-          <p className="tabular text-sm font-bold tracking-wider text-pine">{f.farmerId}</p>
-          <h1 className="font-display text-[clamp(30px,3vw,42px)] leading-tight font-medium tracking-[-.04em]">{f.fullName}</h1>
-          <p className="text-sm text-muted">Registered on {fmtDate(f.registeredAt)}</p>
+      <Hero photo="crops.jpg">
+        <div className="flex flex-wrap items-center gap-4">
+          <Avatar name={f.fullName} size={72} src={imgUrl(f.photoUrl)}/>
+          <div className="min-w-0 flex-1">
+            <p className="tabular text-sm font-bold tracking-wider text-[#cdeec0]">{f.farmerId}</p>
+            <h1 className="text-[26px] leading-tight font-extrabold tracking-tight wrap-anywhere sm:text-[30px]">{f.fullName}</h1>
+            <p className="text-sm text-[#edf7ea]">Registered on {fmtDate(f.registeredAt)}</p>
+          </div>
+          <div className="sm:text-right"><p className="text-xs font-bold tracking-wide text-[#cdeec0] uppercase">Primary crop</p><p className="text-lg font-extrabold">{f.primaryCrop}</p></div>
         </div>
-        <div className="text-right"><p className="text-xs font-bold tracking-wide text-muted uppercase">Primary crop</p><p className="text-lg font-bold text-pine">{f.primaryCrop}</p></div>
-      </div>
+      </Hero>
       <div className="grid gap-5 lg:grid-cols-2">
         <Group title="Personal information">
           <Item label="Full name" value={f.fullName}/><Item label="Gender" value={f.gender}/>
@@ -129,6 +146,19 @@ export function FarmerDetail({ id }: { id: string }) {
         <Item label="Taluk" value={f.taluk}/><Item label="Village" value={f.village}/>
         <Item label="Address" value={f.address} full/>
       </Group>
+      <section className={`${card} overflow-x-auto`}>
+        <div className="flex items-center justify-between px-5 pt-5 sm:px-6"><h2 className="text-base font-extrabold text-forest">Lands &amp; crops</h2><span className="text-sm text-muted">{lands ? `${lands.length} ${lands.length === 1 ? 'land' : 'lands'}` : ''}</span></div>
+        {!lands ? <Spinner/> : lands.length === 0 ? <p className="px-6 py-8 text-center text-sm text-muted">This farmer has not added any land details yet.</p> : <table className="mt-3 w-full min-w-[720px] border-collapse">
+          <thead><tr><th className={th}>Land</th><th className={th}>Ownership</th><th className={`${th} text-right`}>Total area</th><th className={th}>Crops</th><th className={th}><span className="sr-only">Actions</span></th></tr></thead>
+          <tbody>{lands.map(l => <tr key={l.id} onClick={() => go('/lands/' + l.id)} className="cursor-pointer border-t border-line transition-colors hover:bg-[#f1f8ec]">
+            <td className={`${td} font-semibold`}>{l.landName}<span className="block text-xs font-normal text-muted">Survey {l.surveyNumber} · {l.village}</span></td>
+            <td className={td}><Badge tone={l.ownership === 'Owned' ? 'green' : 'amber'}>{l.ownership}</Badge></td>
+            <td className={`${td} tabular text-right`}>{area(l.totalArea, l.areaUnit)}</td>
+            <td className={td}>{l.cropNames || <span className="text-muted">—</span>}</td>
+            <td className={td}><a href={href('/lands/' + l.id)} onClick={e => e.stopPropagation()} className="font-bold whitespace-nowrap text-pine hover:underline">View</a></td>
+          </tr>)}</tbody>
+        </table>}
+      </section>
     </>}
   </div>
 }

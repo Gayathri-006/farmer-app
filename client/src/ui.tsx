@@ -21,6 +21,19 @@ const paths = {
   map: <><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></>,
   land: <path d="M3 18 9 6l4 8 3-5 5 9H3Z"/>,
   grid: <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>,
+  menu: <path d="M4 6h16M4 12h16M4 18h16"/>,
+  close: <path d="M6 6l12 12M18 6 6 18"/>,
+  plus: <path d="M12 5v14M5 12h14"/>,
+  edit: <path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16v4ZM14 6l4 4"/>,
+  trash: <path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/>,
+  home: <path d="m3 11 9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>,
+  forward: <path d="M4 12h15m-6-6 6 6-6 6"/>,
+  file: <path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/>,
+  camera: <path d="M4 8h3l2-3h6l2 3h3v11H4V8Zm8 9a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/>,
+  lock: <path d="M6 11h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Zm2 0V7a4 4 0 1 1 8 0v4m-4 4v2"/>,
+  eye: <path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Zm10-3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>,
+  hide: <path d="m3 3 18 18M10 6a11 11 0 0 1 12 6 13 13 0 0 1-3 3M6 7a13 13 0 0 0-4 5s4 6 10 6a10 10 0 0 0 4-1"/>,
+  locate: <><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></>,
 }
 export type IconName = keyof typeof paths
 
@@ -28,23 +41,24 @@ export function Icon({ name, size = 22 }: { name: IconName; size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>
 }
 
-/* ───────────── Shared style strings ───────────── */
-export const primary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-pine px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#203e2c] disabled:cursor-not-allowed disabled:opacity-60'
-export const secondary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#ccd3c7] bg-[#fffefa] px-5 py-2.5 text-sm font-semibold text-pine transition-colors hover:border-[#a9bc9d] hover:bg-[#f3f5ee] disabled:opacity-60'
+/* ───────────── Shared style strings (AgriSeva look) ───────────── */
+export const primary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#086024] bg-linear-to-r from-[#086326] to-[#0b772e] px-5 py-2.5 text-sm font-bold text-white shadow-[inset_0_1px_2px_#ffffff29,0_2px_3px_#123e1714] transition hover:brightness-110 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-60'
+export const secondary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line bg-white px-5 py-2.5 text-sm font-semibold text-forest transition hover:bg-mint active:scale-[.98] disabled:opacity-60'
+export const iconBtn = 'inline-grid size-11 shrink-0 place-items-center rounded-xl text-forest transition hover:bg-mint active:scale-95'
 export const wrap = 'mx-auto w-full max-w-[1440px] px-5 sm:px-9 xl:px-16'
-export const inputStyle = 'min-h-12 w-full rounded-xl border border-[#ccd3c7] bg-[#fffefa] px-3.5 py-2.5 text-[15px] text-ink placeholder:text-[#596359] focus-visible:outline-pine disabled:bg-[#f1f2ec] disabled:text-[#7a857c]'
-export const card = 'rounded-2xl border border-line bg-[#fffefa]'
+export const inputStyle = 'min-h-12 w-full rounded-xl border border-line bg-[#fcfdfb] px-3.5 py-2.5 text-[15px] text-ink placeholder:text-[#526370] focus-visible:border-green focus-visible:outline-green disabled:bg-[#f1f2ec] disabled:text-[#7a857c]'
+export const card = 'rounded-2xl border border-line bg-white shadow-[0_2px_6px_#193a1810]'
 
 /* ───────────── Small building blocks ───────────── */
 export function Eyebrow({ children, icon = 'sprout' }: { children: ReactNode; icon?: IconName }) {
-  return <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#dce4d5] bg-[#eef2e7] px-3.5 py-1.5 text-sm font-semibold text-pine"><Icon name={icon} size={16}/>{children}</span>
+  return <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#cbe8cc] bg-[#e3f4e4] px-3.5 py-1.5 text-sm font-bold text-forest"><Icon name={icon} size={16}/>{children}</span>
 }
 
 export function ActionCard({ title, description, icon, to, accent = false }: { title: string; description: string; icon: IconName; to: string; accent?: boolean }) {
-  return <a href={href(to)} className={`group flex min-h-[88px] items-center gap-3.5 rounded-2xl border p-4 transition-colors sm:gap-4 sm:px-5 ${accent ? 'border-[#d9e3d1] bg-[#eef3e8] hover:border-[#a9bc9d] hover:bg-[#e6efdf]' : 'border-line bg-[#fffefa] hover:border-[#a9bc9d] hover:bg-[#f3f5ee]'}`}>
-    <span className={`grid size-12 shrink-0 place-items-center rounded-xl ${accent ? 'bg-pine text-white' : 'bg-[#edf2e8] text-pine'}`}><Icon name={icon}/></span>
-    <span className="min-w-0 flex-1"><span className="block text-lg leading-tight font-bold tracking-[-.025em]">{title}</span><span className="mt-1 block text-sm leading-normal text-muted">{description}</span></span>
-    <span className="shrink-0 text-pine transition-transform group-hover:translate-x-0.5"><Icon name="arrow" size={20}/></span>
+  return <a href={href(to)} className={`group flex min-h-[88px] items-center gap-3.5 rounded-2xl border p-4 shadow-[0_2px_6px_#193a1810] transition active:scale-[.985] sm:gap-4 sm:px-5 ${accent ? 'border-[#cbe8cc] bg-[#e3f4e4] hover:border-[#95b99b]' : 'border-line bg-white hover:border-[#95b99b] hover:bg-mint'}`}>
+    <span className={`grid size-12 shrink-0 place-items-center rounded-xl ${accent ? 'bg-green text-white' : 'bg-[#e3f4e4] text-green'}`}><Icon name={icon}/></span>
+    <span className="min-w-0 flex-1"><span className="block text-lg leading-tight font-extrabold tracking-[-.02em] text-forest">{title}</span><span className="mt-1 block text-sm leading-normal text-muted">{description}</span></span>
+    <span className="shrink-0 text-green transition-transform group-hover:translate-x-0.5"><Icon name="arrow" size={20}/></span>
   </a>
 }
 
@@ -52,24 +66,24 @@ export function PageTitle({ eyebrow, title, children, actions }: { eyebrow?: str
   return <div className="flex flex-wrap items-end justify-between gap-4">
     <div>
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <h1 className="mt-4 font-display text-[clamp(32px,3.4vw,46px)] leading-[1.05] font-medium tracking-[-.045em] text-pine">{title}</h1>
-      {children && <p className="mt-2 max-w-[560px] text-base leading-relaxed text-muted">{children}</p>}
+      <h1 className="mt-3 text-[26px] leading-tight font-extrabold tracking-tight text-forest sm:text-[32px]">{title}</h1>
+      {children && <p className="mt-1.5 max-w-[560px] text-sm leading-relaxed text-muted sm:text-base">{children}</p>}
     </div>
     {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
   </div>
 }
 
 export function Alert({ children }: { children: ReactNode }) {
-  return <div role="alert" className="rounded-xl border border-[#e4c4bd] bg-[#fbeeea] px-4 py-3 text-sm font-medium text-[#8a2f21]">{children}</div>
+  return <div role="alert" className="animate-page rounded-xl bg-[#fff0ef] px-4 py-3 text-sm font-semibold text-[#982125]">{children}</div>
 }
 
 export function Spinner({ label = 'Loading…' }: { label?: string }) {
-  return <p className="py-10 text-center text-sm text-muted" role="status">{label}</p>
+  return <p className="flex items-center justify-center gap-3 py-10 text-sm text-muted" role="status"><span aria-hidden="true" className="size-5 animate-spin-slow rounded-full border-2 border-[#cbe8cc] border-t-green"/>{label}</p>
 }
 
 export function Field({ label, htmlFor, children, full, hint }: { label: string; htmlFor: string; children: ReactNode; full?: boolean; hint?: string }) {
   return <div className={`min-w-0 ${full ? 'md:col-span-2' : ''}`}>
-    <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-semibold">{label}</label>
+    <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-bold">{label}</label>
     {children}
     {hint && <p className="mt-1.5 text-xs text-muted">{hint}</p>}
   </div>
@@ -131,13 +145,27 @@ export function Combobox({ id, value, onChange, options, placeholder, disabled, 
       }}
     />
     <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-pine"><Icon name={hasList ? 'search' : 'chevron'} size={18}/></span>
-    {open && !disabled && !loading && (rows.length > 0 || !hasList) && <ul id={listId} role="listbox" className="absolute z-20 mt-1.5 max-h-64 w-full overflow-auto rounded-xl border border-[#ccd3c7] bg-[#fffefa] py-1.5 shadow-[0_12px_30px_-12px_rgba(30,45,34,.35)]">
+    {open && !disabled && !loading && (rows.length > 0 || !hasList) && <ul id={listId} role="listbox" className="absolute z-20 mt-1.5 max-h-64 w-full overflow-auto rounded-xl border border-[#d9e1d9] bg-[#ffffff] py-1.5 shadow-[0_12px_30px_-12px_rgba(30,45,34,.35)]">
       {rows.map((row, i) => <li key={(row.option ? 'o' : 'm') + row.label} role="option" aria-selected={i === active}
         onMouseDown={e => { e.preventDefault(); pick(row) }} onMouseEnter={() => setActive(i)}
-        className={`cursor-pointer px-3.5 py-2 text-[15px] ${i === active ? 'bg-[#edf2e8] text-pine' : ''} ${row.option ? '' : 'border-t border-line font-semibold text-pine'}`}>
+        className={`cursor-pointer px-3.5 py-2 text-[15px] ${i === active ? 'bg-[#e3f4e4] text-pine' : ''} ${row.option ? '' : 'border-t border-line font-semibold text-pine'}`}>
         {row.option ? row.label : <>Use “{row.label}” <span className="font-normal text-muted">(enter manually)</span></>}
       </li>)}
       {!hasList && needle === '' && <li className="px-3.5 py-2 text-sm text-muted">No list available — type the name to enter it manually.</li>}
     </ul>}
+  </div>
+}
+
+/* ───────────── Input with an icon on the left (login / register screens) ───────────── */
+export function IconField({ label, icon, type = 'text', className = '', ...p }: React.InputHTMLAttributes<HTMLInputElement> & { label: string; icon: IconName }) {
+  const [show, setShow] = useState(false)
+  const isPw = type === 'password'
+  return <div>
+    <label htmlFor={p.id} className="sr-only">{label}</label>
+    <div className="relative">
+      <span className="pointer-events-none absolute inset-y-0 left-3.5 grid place-items-center text-[#275550]"><Icon name={icon} size={18}/></span>
+      <input {...p} type={isPw && show ? 'text' : type} placeholder={p.placeholder ?? label} className={`${inputStyle} pl-11 ${isPw ? 'pr-12' : ''} ${className}`}/>
+      {isPw && <button type="button" onClick={() => setShow(!show)} aria-label={show ? 'Hide password' : 'Show password'} aria-pressed={show} className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-xl text-muted"><Icon name={show ? 'hide' : 'eye'} size={18}/></button>}
+    </div>
   </div>
 }

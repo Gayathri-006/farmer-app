@@ -1,0 +1,13 @@
+/* Only applies inside the Android / iOS app (class added by native.ts). */
+html.native {
+  -webkit-tap-highlight-color: transparent;
+  --sat: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+  --sab: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+  background: #fcfdf9;
+}
+html.native body { background: #fcfdf9; overscroll-behavior-y: none; }
+/* Elements that sit under the status bar / gesture bar add their own padding. */
+html.native .safe-t { padding-top: var(--sat); }
+html.native .safe-b { padding-bottom: var(--sab); }
+/* 16px inputs stop iOS from zooming the page when a field is focused. */
+html.native input, html.native select, html.native textarea { font-size: 16px; }

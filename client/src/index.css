@@ -1,50 +1,65 @@
-@import '@fontsource/dm-sans/400.css';
-@import '@fontsource/dm-sans/500.css';
-@import '@fontsource/dm-sans/600.css';
-@import '@fontsource/dm-sans/700.css';
-@import '@fontsource/playfair-display/400.css';
-@import '@fontsource/playfair-display/500.css';
-@import '@fontsource/playfair-display/600.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/inter/800.css';
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'DM Sans', sans-serif;
-  --font-display: 'Playfair Display', Georgia, serif;
-  --color-ink: #1e2d22;
-  --color-pine: #2d5239;
-  --color-muted: #4e5d51;
-  --color-line: #e0e4d9;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Inter', system-ui, sans-serif;
+  --color-ink: #111a16;
+  --color-muted: #465752;
+  --color-pine: #086834;
+  --color-green: #086834;
+  --color-forest: #073c22;
+  --color-mint: #e9f5e8;
+  --color-line: #d9e1d9;
+
+  --animate-brand: brand-in 1.45s cubic-bezier(.22, 1, .36, 1) both;
+  --animate-progress: splash-progress 1.75s ease-out both;
+  --animate-page: page-in .38s cubic-bezier(.22, 1, .36, 1) both;
+  --animate-pop: pop-in .5s cubic-bezier(.34, 1.56, .64, 1) both;
+  --animate-kenburns: kenburns 16s ease-in-out infinite alternate;
+  --animate-spin-slow: spin 1s linear infinite;
+
+  @keyframes brand-in {
+    0% { opacity: .25; transform: translateY(10px) scale(.64); }
+    44% { opacity: 1; }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes splash-progress { from { transform: scaleX(.03); } to { transform: scaleX(1); } }
+  @keyframes page-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes pop-in { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+  @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
 }
 
 @layer base {
-  body {
-    background: #faf9f4;
-    color: var(--color-ink);
-  }
-
-  html {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body { background: #e5efe1; color: var(--color-ink); }
+  button, summary { cursor: pointer; }
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 2px;
   }
-
   @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       scroll-behavior: auto !important;
       transition-duration: 0.01ms !important;
     }
   }
-}
-
-@layer base {
-  /* Used by tables to keep numbers aligned */
   .tabular { font-variant-numeric: tabular-nums; }
 }
+
+/* Full-height that leaves room for the phone's status bar (the variable only exists inside the app) */
+.min-h-app { min-height: calc(100dvh - var(--sat, 0px)); }
+
+/* Cards fade up one after another */
+.stagger > * { animation: page-in .45s cubic-bezier(.22, 1, .36, 1) both; }
+.stagger > *:nth-child(2) { animation-delay: .06s; }
+.stagger > *:nth-child(3) { animation-delay: .12s; }
+.stagger > *:nth-child(4) { animation-delay: .18s; }
+.stagger > *:nth-child(5) { animation-delay: .24s; }
+.stagger > *:nth-child(n+6) { animation-delay: .3s; }

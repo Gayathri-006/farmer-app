@@ -109,7 +109,7 @@ const farmerJson = r => ({
   farmerId: r.farmer_id, fullName: r.full_name, mobile: r.mobile, email: r.email,
   dateOfBirth: r.date_of_birth_text, gender: r.gender, country: r.country, state: r.state, district: r.district,
   city: r.city, taluk: r.taluk, village: r.village, address: r.address,
-  landHolding: Number(r.land_holding), primaryCrop: r.primary_crop, registeredAt: r.created_at,
+  landHolding: Number(r.land_holding), primaryCrop: r.primary_crop, registeredAt: r.created_at, photoUrl: r.photo_path || null,
 })
 const COLS = `*, to_char(date_of_birth, 'YYYY-MM-DD') AS date_of_birth_text`
 

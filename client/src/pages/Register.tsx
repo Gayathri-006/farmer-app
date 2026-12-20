@@ -2,23 +2,23 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { api, ApiError, type Option } from '../api'
 import { useAuth } from '../auth'
 import { go, href } from '../router'
-import { ActionCard, Alert, card, Combobox, Eyebrow, Field, Icon, inputStyle, primary, secondary, SelectBox } from '../ui'
+import { Alert, Combobox, Field, Icon, IconField, inputStyle, primary, secondary, SelectBox } from '../ui'
+import { Brand } from '../brand'
 
 const Back = ({ to, children }: { to: string; children: ReactNode }) =>
-  <a href={href(to)} className="mb-4 inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-pine hover:underline"><Icon name="back" size={18}/>{children}</a>
+  <a href={href(to)} className="mb-2 inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-forest hover:underline"><Icon name="back" size={18}/>{children}</a>
 
-/* ───────────── Step 1: choose Farmer or Member ───────────── */
+/* ───────────── Step 1: Register as Farmer or Member ───────────── */
 export function RegisterChoice() {
-  return <section className="m-auto w-full max-w-[520px]">
+  return <section className="m-auto w-full max-w-[420px]">
     <Back to="/">Back to home</Back>
-    <div><Eyebrow>Account access</Eyebrow></div>
-    <h1 className="mt-5 font-display text-[clamp(38px,4.1vw,60px)] leading-[1.05] font-medium tracking-[-.045em] text-pine">Register to Harvest Portal</h1>
-    <p className="mt-3 max-w-[460px] text-base leading-relaxed text-muted">Choose whether to register as a farmer or a member.</p>
-    <div className="mt-7 grid gap-3">
-      <ActionCard title="Register as Farmer" description="Add a farmer's details and get a Farmer ID." icon="sprout" to="/register/farmer" accent/>
-      <ActionCard title="Register as Member" description="Create a member account to view farmer records." icon="member" to="/register/member"/>
+    <div className="flex justify-center"><Brand size={60}/></div>
+    <h1 className="mt-5 text-center text-[28px] leading-tight font-extrabold tracking-tight text-forest">Register</h1>
+    <div className="mt-6 grid gap-3.5">
+      <a href={href('/register/farmer')} className={`${primary} !min-h-14 text-base`}>Register as Farmer</a>
+      <a href={href('/register/member')} className={`${secondary} !min-h-14 text-base`}>Register as Member</a>
     </div>
-    <div className="mt-4 flex flex-wrap items-center gap-x-2 text-sm text-muted">Already have a member account?<a className="inline-flex min-h-11 items-center rounded-md font-bold text-pine hover:underline" href={href('/login')}>Login</a></div>
+    <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2 text-sm text-ink">Already have an account?<a className="inline-flex min-h-11 items-center rounded-md font-extrabold text-forest hover:underline" href={href('/login')}>Login</a></div>
   </section>
 }
 
@@ -27,6 +27,7 @@ type Loc = { name: string; code?: string }
 const blank: Loc = { name: '' }
 
 export function FarmerRegister() {
+  const { member, farmerLogin } = useAuth()
   const [country, setCountry] = useState<Loc>(blank)
   const [state, setState] = useState<Loc>(blank)
   const [district, setDistrict] = useState('')
@@ -67,22 +68,24 @@ export function FarmerRegister() {
         country: country.name, state: state.name, district, city: text('city'), taluk: text('taluk'), village: text('village'),
         address: text('address'), landHolding: text('landHolding'), primaryCrop: text('primaryCrop'),
       })
+      // A farmer who just registered is signed in automatically so they can add land details.
+      // (If a member is registering the farmer, keep the member signed in instead.)
+      if (!member) await farmerLogin(farmerId, text('mobile')).catch(() => {})
       go('/success/' + farmerId)
     } catch (err) { setError(err instanceof ApiError ? err.message : 'Something went wrong.'); window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }) }
     finally { setBusy(false) }
   }
 
   const today = new Date().toISOString().slice(0, 10)
-  const group = 'min-w-0 rounded-2xl border border-line bg-[#fffefa] p-4 sm:p-6'
-  const legend = 'px-2 text-base font-bold text-pine'
+  const group = 'min-w-0 rounded-2xl border border-line bg-white p-4 shadow-[0_2px_6px_#193a1810] sm:p-6'
+  const legend = 'rounded-lg bg-[#e3f4e4] px-3 py-1 text-base font-extrabold text-forest'
   const grid = 'grid gap-x-5 gap-y-4 md:grid-cols-2'
   const text = (id: string, label: string, ph: string, extra: React.InputHTMLAttributes<HTMLInputElement> = {}) =>
     <Field label={label} htmlFor={id}><input id={id} name={id} required placeholder={ph} className={inputStyle} {...extra}/></Field>
 
   return <section className="mx-auto w-full max-w-[920px]">
     <Back to="/register">Back to role selection</Back>
-    <div><Eyebrow>Farmer access</Eyebrow></div>
-    <h1 className="mt-5 font-display text-[clamp(38px,4.1vw,60px)] leading-[1.05] font-medium tracking-[-.045em] text-pine">Farmer Registration</h1>
+    <h1 className="mt-5 text-[28px] leading-tight font-extrabold tracking-tight text-forest sm:text-[32px]">Farmer Registration</h1>
     <p className="mt-3 max-w-[560px] text-base leading-relaxed text-muted">Enter the personal, location and farm details to complete the form. A unique Farmer ID is created when you submit.</p>
 
     <form onSubmit={submit} className="mt-7 space-y-4">
@@ -122,18 +125,24 @@ export function FarmerRegister() {
 
 /* ───────────── Success page ───────────── */
 export function FarmerSuccess({ id }: { id: string }) {
+  const { farmer, member } = useAuth()
+  const signedIn = farmer?.farmerId === id
   return <section className="m-auto w-full max-w-[600px] text-center">
-    <span className="mx-auto mb-5 grid size-16 place-items-center rounded-2xl bg-pine text-white"><Icon name="check" size={32}/></span>
-    <h1 className="font-display text-[clamp(34px,3.6vw,50px)] leading-[1.05] font-medium tracking-[-.045em] text-pine">Registration successful</h1>
+    <span className="mx-auto mb-5 grid size-16 animate-pop place-items-center rounded-full bg-gradient-to-br from-[#0b772e] to-[#073c22] text-white shadow-lg"><Icon name="check" size={32}/></span>
+    <h1 className="text-[28px] leading-tight font-extrabold tracking-tight text-forest sm:text-[32px]">Registration successful</h1>
     <p className="mx-auto mt-3 max-w-[440px] text-base leading-relaxed text-muted">The farmer has been registered. Please note down the Farmer ID below.</p>
-    <div className="mt-7 rounded-2xl border border-[#d9e3d1] bg-[#eef3e8] px-6 py-7">
+    <div className="mt-7 rounded-2xl border border-[#cbe8cc] bg-[#e9f5e8] px-6 py-7">
       <p className="text-sm font-semibold text-muted">Your Farmer ID</p>
       <p className="tabular mt-2 text-[clamp(36px,4vw,52px)] leading-none font-bold tracking-[.04em] text-pine" aria-label={`Farmer ID ${id}`}>{id}</p>
     </div>
-    <div className="mt-7 flex flex-wrap justify-center gap-3">
-      <a href={href('/register/farmer')} className={primary}>Register another farmer <Icon name="arrow" size={17}/></a>
-      <a href={href('/')} className={secondary}>Back to home</a>
+    {signedIn && <p className="mx-auto mt-6 max-w-[440px] text-sm leading-relaxed text-muted">Next, add the details of your land and the crops you grow on it.</p>}
+    <div className="mt-6 flex flex-wrap justify-center gap-3">
+      {signedIn
+        ? <a href={href('/farmer')} className={primary}>Add land details <Icon name="arrow" size={17}/></a>
+        : <a href={href('/register/farmer')} className={primary}>Register another farmer <Icon name="arrow" size={17}/></a>}
+      <a href={href(member ? '/dashboard' : '/')} className={secondary}>{member ? 'Back to dashboard' : 'Back to home'}</a>
     </div>
+    {!signedIn && !member && <p className="mx-auto mt-5 max-w-[440px] text-sm leading-relaxed text-muted">To add land details later, use <a className="font-bold text-pine hover:underline" href={href('/login/farmer')}>Farmer Login</a> with this Farmer ID and your mobile number.</p>}
   </section>
 }
 
@@ -155,19 +164,15 @@ export function MemberRegister() {
 
   return <section className="m-auto w-full max-w-[520px]">
     <Back to="/register">Back to role selection</Back>
-    <div><Eyebrow icon="member">Member access</Eyebrow></div>
-    <h1 className="mt-5 font-display text-[clamp(38px,4.1vw,60px)] leading-[1.05] font-medium tracking-[-.045em] text-pine">Member Registration</h1>
-    <p className="mt-3 max-w-[460px] text-base leading-relaxed text-muted">Enter your details and choose a password.</p>
-    <form onSubmit={submit} className="mt-7">
-      <div className={`${card} grid gap-4 p-4 sm:p-5`}>
-        <Field label="Full Name" htmlFor="fullName"><input id="fullName" name="fullName" required autoComplete="name" placeholder="Enter your full name" className={inputStyle}/></Field>
-        <Field label="Email" htmlFor="email"><input id="email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" className={inputStyle}/></Field>
-        <Field label="Password" htmlFor="password" hint="Use at least 8 characters."><input id="password" name="password" type="password" required minLength={8} maxLength={72} autoComplete="new-password" placeholder="Enter your password" className={inputStyle}/></Field>
-        <Field label="Confirm Password" htmlFor="confirm"><input id="confirm" name="confirm" type="password" required minLength={8} autoComplete="new-password" placeholder="Re-enter your password" className={inputStyle}/></Field>
-        {error && <Alert>{error}</Alert>}
-      </div>
-      <button type="submit" disabled={busy} className={`${primary} mt-5`}>{busy ? 'Creating account…' : 'Create member account'} <Icon name="arrow" size={17}/></button>
+    <div className="mb-5 text-center"><h1 className="text-[28px] leading-tight font-extrabold tracking-tight text-forest">Member Registration</h1><p className="mt-1 text-sm text-muted">Enter your details and choose a password.</p></div>
+    <form onSubmit={submit} className="grid gap-2.5">
+      <IconField id="fullName" name="fullName" label="Full Name" icon="member" required autoComplete="name" placeholder="Full name"/>
+      <IconField id="email" name="email" label="Email" icon="member" type="email" required autoComplete="email" placeholder="Email address"/>
+      <IconField id="password" name="password" label="Password" icon="lock" type="password" required minLength={8} maxLength={72} autoComplete="new-password" placeholder="Password (min 8 characters)"/>
+      <IconField id="confirm" name="confirm" label="Confirm Password" icon="lock" type="password" required minLength={8} autoComplete="new-password" placeholder="Confirm password"/>
+      {error && <Alert>{error}</Alert>}
+      <button type="submit" disabled={busy} className={`${primary} mt-1`}>{busy ? 'Creating account…' : 'Create member account'} <Icon name="arrow" size={17}/></button>
     </form>
-    <div className="mt-4 flex flex-wrap items-center gap-x-2 text-sm text-muted">Already have an account?<a className="inline-flex min-h-11 items-center rounded-md font-bold text-pine hover:underline" href={href('/login')}>Login</a></div>
+    <div className="mt-3 flex flex-wrap items-center justify-center gap-x-2 text-sm text-ink">Already have an account?<a className="inline-flex min-h-11 items-center rounded-md font-extrabold text-forest hover:underline" href={href('/login')}>Login</a></div>
   </section>
 }
