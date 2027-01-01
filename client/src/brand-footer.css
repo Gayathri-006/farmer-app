@@ -1,0 +1,175 @@
+/* ==========================================
+   IFAMES - SAVVYAN TECHNOLOGIES
+   ========================================== */
+
+.ifames-powered {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 8px;
+
+  color: #526258;
+
+  font: 400 11px/1.3
+    var(--font-sans, Inter, sans-serif);
+
+  flex-shrink: 0;
+}
+
+.ifames-powered span {
+  white-space: nowrap;
+}
+
+.ifames-powered img {
+  display: block;
+
+  width: 120px;
+  max-width: 58%;
+  height: auto;
+
+  object-fit: contain;
+}
+
+/* ==========================================
+   LOGIN AND REGISTRATION CARD FOOTER
+   ========================================== */
+
+.ifames-powered-card {
+  margin-top: 18px;
+  padding-top: 15px;
+
+  border-top: 1px solid
+    var(--edge, #dce3d5);
+}
+
+/* ==========================================
+   REGISTRATION ROLE SELECTION
+
+   Sponsor outside the registration card.
+   ========================================== */
+
+.ifames-powered-outside {
+  margin: 14px auto 0;
+
+  width: min(100%, 520px);
+
+  padding-inline: 12px;
+}
+
+/* ==========================================
+   SIDEBAR FOOTER
+   ========================================== */
+
+.ifames-powered-sidebar {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 12px;
+  padding-top: 12px;
+
+  border-top: 1px solid
+    var(--edge, #dce3d5);
+
+  font-size: 10px;
+
+  gap: 6px;
+}
+
+.ifames-powered-sidebar img {
+  width: 100px;
+  height: auto;
+
+  object-fit: contain;
+}
+
+/* ==========================================
+   MOBILE HEADER
+   ========================================== */
+
+.ifames-powered-inline {
+  font-size: 9px;
+
+  gap: 4px;
+}
+
+.ifames-powered-inline img {
+  width: 82px;
+}
+
+/* ==========================================
+   DESKTOP SIDEBAR
+   ========================================== */
+
+.ifames-desktop-sidebar > a,
+
+.ifames-desktop-sidebar >
+div:not(.ifames-sidebar-scroll) {
+  flex-shrink: 0;
+}
+
+/* Scroll navigation independently of footer */
+
+.ifames-desktop-sidebar
+.ifames-sidebar-scroll,
+
+#sidebar
+.ifames-sidebar-scroll {
+  min-height: 0;
+
+  flex: 1 1 auto;
+
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+}
+
+/* Keep Logout and sponsor visible at bottom */
+
+.ifames-sidebar-footer {
+  flex-shrink: 0;
+
+  margin-top: auto;
+
+  padding-top: 10px;
+}
+
+@media (min-width: 1024px) {
+
+  .web-portal-shell >
+  aside.ifames-desktop-sidebar {
+    overflow: hidden;
+  }
+
+}
+
+/* ==========================================
+   MOBILE SIDEBAR
+   ========================================== */
+
+#sidebar:has(.ifames-sidebar-footer) {
+  overflow: hidden;
+}
+
+/* ==========================================
+   AUTHENTICATION BRAND SPACING
+   ========================================== */
+
+.auth-design .agri-brand-block {
+  margin-bottom: 12px;
+}
+
+/* ==========================================
+   EXISTING WELCOME SCREEN
+
+   Only reduce partner logo size.
+   ========================================== */
+
+.ifames-landing
+.ifames-landing-sponsor img {
+  width: 124px;
+}

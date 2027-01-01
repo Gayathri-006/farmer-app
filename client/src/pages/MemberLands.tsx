@@ -28,7 +28,7 @@ export default function MemberLands({ query }: { query: URLSearchParams }) {
   const onSearch = (e: FormEvent) => { e.preventDefault(); go(to(1, input.trim())) }
 
   return <div className="space-y-6">
-    <PageTitle eyebrow="Land records" title="All Lands">{data ? `${data.total.toLocaleString()} ${data.total === 1 ? 'land' : 'lands'}${q ? ` matching “${q}”` : ' registered'}.` : 'Every land added by farmers.'}</PageTitle>
+    <PageTitle eyebrow="Land records" title="All Lands" photo="field.jpg">{data ? `${data.total.toLocaleString()} ${data.total === 1 ? 'land' : 'lands'}${q ? ` matching “${q}”` : ' registered'}.` : 'Every land added by farmers.'}</PageTitle>
     <form onSubmit={onSearch} className="flex max-w-[640px] gap-3" role="search">
       <div className="relative flex-1">
         <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-pine"><Icon name="search" size={18}/></span>

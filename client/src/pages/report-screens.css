@@ -1,0 +1,349 @@
+/* =========================================
+   AGRISEVA REPORT DIRECTORY
+   Existing ivory and sage design system
+========================================= */
+
+.report-directory {
+  max-width: 1600px;
+}
+
+.report-hero {
+  min-height: 142px;
+}
+
+.report-hero .mis-secondary,
+.module-report-body .mis-secondary,
+.report-empty .mis-secondary {
+  gap: 8px;
+}
+
+/* =========================================
+   SEARCH AND FILTERS
+========================================= */
+
+.report-directory-filter .mis-filter-grid {
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(0, 1.25fr)
+    auto;
+
+  align-items: end;
+}
+
+/* =========================================
+   REPORT CATEGORY GRID
+========================================= */
+
+.report-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.report-group {
+  overflow: hidden;
+}
+
+.report-group-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px;
+
+  background: linear-gradient(
+    110deg,
+    #edf0e3,
+    #fafaf4
+  );
+
+  color: #2c422b;
+  text-decoration: none;
+  border-bottom: 1px solid var(--mis-line);
+}
+
+.report-group-head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.report-group-head h2 {
+  color: #2b412a;
+}
+
+.report-group-head div > span {
+  font-size: 0.78rem;
+  color: #61705a;
+  display: block;
+  margin-top: 4px;
+}
+
+/* =========================================
+   ICONS
+========================================= */
+
+.report-group-icon,
+.report-empty-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 46px;
+  height: 46px;
+
+  border-radius: 12px;
+  color: #4b663d;
+  background: #e1e8d7;
+  border: 1px solid #d6dfcb;
+}
+
+/* =========================================
+   REPORT BUTTONS
+========================================= */
+
+.report-link-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  list-style: none;
+  margin: 0;
+  padding: 12px;
+  gap: 8px;
+}
+
+.report-link-list li {
+  min-width: 0;
+}
+
+.report-link-list a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  min-height: 52px;
+  height: 100%;
+
+  padding: 9px 11px;
+
+  border: 1px solid #e0e3d6;
+  border-radius: 9px;
+
+  background: #fffefa;
+  color: #344632;
+
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.report-link-list a > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.report-link-list a svg {
+  flex-shrink: 0;
+}
+
+.report-link-list a:hover,
+.report-group-head:hover {
+  background: #edf1e4;
+  border-color: #bac7ad;
+}
+
+.report-file {
+  color: #658059;
+  display: flex;
+  align-items: center;
+}
+
+.report-directory a:focus-visible,
+.module-report-shortcuts :is(a, summary):focus-visible {
+  outline: 2px solid #789367;
+  outline-offset: 2px;
+}
+
+/* =========================================
+   REPORT NAVIGATION
+========================================= */
+
+.report-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+
+  color: #576650;
+  font-size: 0.85rem;
+}
+
+.report-breadcrumb a {
+  color: #49663b;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* =========================================
+   INDIVIDUAL REPORT SCREENS
+========================================= */
+
+.report-empty {
+  min-height: 200px;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.report-detail {
+  min-height: 300px;
+}
+
+.report-empty-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+}
+
+.report-empty p {
+  max-width: 440px;
+  margin: 0;
+}
+
+/* =========================================
+   SHORTCUTS INSIDE MANAGEMENT MODULES
+========================================= */
+
+.module-report-shortcuts {
+  max-width: 1320px;
+  margin: 0 auto 16px;
+}
+
+.module-report-summary {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 12px;
+
+  padding: 12px 16px;
+
+  cursor: pointer;
+  color: #354731;
+}
+
+.module-report-summary::-webkit-details-marker {
+  display: none;
+}
+
+.module-report-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.module-report-title strong,
+.module-report-title small {
+  display: block;
+}
+
+.module-report-title strong {
+  font-size: 0.95rem;
+  color: #30452d;
+}
+
+.module-report-title small {
+  font-size: 0.77rem;
+  color: #62705c;
+  margin-top: 3px;
+}
+
+.module-report-open {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #49663b;
+}
+
+.module-report-chevron {
+  flex-shrink: 0;
+  transition: transform 0.18s;
+}
+
+.module-report-shortcuts
+details[open]
+.module-report-chevron {
+  transform: rotate(180deg);
+}
+
+.module-report-body {
+  padding: 0 12px 12px;
+  border-top: 1px solid var(--mis-line);
+}
+
+.module-report-group {
+  padding-top: 12px;
+}
+
+.module-report-group .report-link-list {
+  padding: 10px 0 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1150px) {
+
+  .report-directory-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* =========================================
+   MOBILE AND CAPACITOR ANDROID
+========================================= */
+
+@media (max-width: 650px) {
+
+  .report-directory-filter .mis-filter-grid,
+  .report-link-list,
+  .module-report-group .report-link-list {
+    grid-template-columns: 1fr;
+  }
+
+  .report-directory-grid {
+    gap: 12px;
+  }
+
+  .report-group-head {
+    padding: 13px;
+  }
+
+  .report-link-list {
+    padding: 10px;
+  }
+
+  .report-link-list a {
+    min-height: 48px;
+  }
+
+  .module-report-summary {
+    padding: 12px;
+    gap: 9px;
+  }
+
+  .module-report-open {
+    display: none;
+  }
+
+  .report-detail {
+    min-height: 240px;
+  }
+
+}

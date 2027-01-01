@@ -12,7 +12,7 @@ function Bars({ rows, total }: { rows: Group[]; total: number }) {
   return <ul className="space-y-3" aria-label="Chart">
     {top.map(r => <li key={r.name + (r.state ?? '')} className="grid grid-cols-[minmax(90px,150px)_1fr_auto] items-center gap-3 text-sm">
       <span className="truncate font-medium" title={r.name}>{r.name}</span>
-      <span className="h-5 rounded-md bg-[#e3f4e4]"><span className="block h-full rounded-md bg-gradient-to-r from-[#086326] to-[#0b772e]" style={{ width: `${Math.max((r.count / max) * 100, 2)}%` }}/></span>
+      <span className="h-5 rounded-md bg-[#e3f4e4]"><span className="block h-full rounded-md agri-chart-bar" style={{ width: `${Math.max((r.count / max) * 100, 2)}%` }}/></span>
       <span className="tabular w-16 text-right font-bold">{r.count}<span className="ml-1 text-xs font-medium text-muted">{Math.round(r.count / total * 100)}%</span></span>
     </li>)}
     {rows.length > top.length && <li className="text-xs text-muted">Showing top {top.length} of {rows.length}. See the table for all.</li>}
@@ -56,7 +56,7 @@ export default function Reports() {
     }>Live figures from the database.</PageTitle>
     {error && <Alert>{error}</Alert>}
     {!data && !error ? <Spinner/> : data && <>
-      <div className={`${card} flex items-center gap-4 border-[#cbe8cc] !bg-[#e9f5e8] p-5`}>
+      <div className={`${card} agri-report-total flex items-center gap-4 p-5`}>
         <span className="grid size-12 place-items-center rounded-xl bg-pine text-white"><Icon name="users" /></span>
         <div><p className="text-sm font-semibold text-muted">Total farmer registrations</p><p className="tabular text-[34px] leading-tight font-bold tracking-[-.03em]">{data.total.toLocaleString()}</p></div>
       </div>

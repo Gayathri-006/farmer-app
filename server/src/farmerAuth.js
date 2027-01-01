@@ -1,6 +1,6 @@
 import { Router } from 'express'
 import { pool } from './db.js'
-import { requireAny, signFarmerToken } from './auth.js'
+import { requireOperations, signFarmerToken } from './auth.js'
 
 const router = Router()
 const wrap = fn => (req, res, next) => fn(req, res, next).catch(next)
@@ -37,9 +37,9 @@ router.post('/farmer-auth/login', wrap(async (req, res) => {
 }))
 
 /** Who am I? Works for both members and farmers. */
-router.get('/session', requireAny, (req, res) => {
+router.get('/session', requireOperations, (req, res) => {
   if (req.farmer) return res.json({ role: 'farmer', farmer: farmerSession(req.farmer) })
-  res.json({ role: 'member', member: { id: req.member.id, fullName: req.member.full_name, email: req.member.email } })
+  res.json({ role: 'member', member: { id: req.member.id, fullName: req.member.full_name, email: req.member.email, staffRole: req.member.staff_role } })
 })
 
 export default router

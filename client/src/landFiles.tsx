@@ -1,3 +1,4 @@
+import { landText } from './displayText'
 /* Land documents (PDF) and land photos: the picker used in the land form and the manager shown on the land page. */
 import { useEffect, useState, type ChangeEvent } from 'react'
 import { api, imgUrl } from './api'
@@ -50,17 +51,17 @@ export function DocumentPicker({ value, onChange, defaultType }: { value: Pendin
 
   return <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-dashed border-[#9fc7a4] bg-[#f1f8ec] p-3 sm:p-4">
     <div className="min-w-[220px] flex-1">
-      <label htmlFor="docType" className="mb-1.5 block text-sm font-bold">Document type</label>
+      <label htmlFor="docType" className="mb-1.5 block text-sm font-bold">Document Type</label>
       <SelectBox id="docType" value={type} onChange={e => setType(e.target.value)} placeholder="Select document type" items={DOC_KINDS}/>
     </div>
     <label className={`${secondary} cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2`}>
       <input type="file" accept="application/pdf,.pdf" multiple onChange={pick} className="sr-only"/>
       <Icon name="file" size={17}/>Choose PDF
     </label>
-    <p className="w-full text-xs text-muted">PDF only, up to {MAX_PDF_MB} MB each. Optional: you can also add documents later from the land page.</p>
+    <p className="w-full text-xs text-muted">PDF only, up to {MAX_PDF_MB} MB each. Optional: you can also add documents later from the Land page.</p>
     {value.length > 0 && <ul className="w-full space-y-2">{value.map((d, i) => <li key={i} className="flex items-center gap-3 rounded-xl border border-line bg-white px-3 py-2">
       <span className="text-green"><Icon name="file" size={20}/></span>
-      <span className="min-w-0 flex-1"><span className="block truncate text-sm font-bold">{d.name}</span><span className="text-xs text-muted">{d.docType} · {fileSize(d.size)}</span></span>
+      <span className="min-w-0 flex-1"><span className="block truncate text-sm font-bold">{d.name}</span><span className="text-xs text-muted">{landText(d.docType)} · {fileSize(d.size)}</span></span>
       <button type="button" onClick={() => onChange(value.filter((_, j) => j !== i))} className="grid size-9 place-items-center rounded-lg text-[#8a2f21] hover:bg-[#fff0ef]" aria-label={`Remove ${d.name}`}><Icon name="trash" size={17}/></button>
     </li>)}</ul>}
     {error && <p role="alert" className="w-full text-sm font-semibold text-[#982125]">{error}</p>}
@@ -107,7 +108,7 @@ export function LandFiles({ landId, onChanged }: { landId: number; onChanged: ()
         : <ul className="space-y-3">{data.documents.map(d => <li key={d.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-line p-3">
           <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#e3f4e4] text-green"><Icon name="file"/></span>
           <span className="min-w-0 flex-1 basis-48"><span className="block truncate font-bold">{d.name}</span>
-            <span className="flex flex-wrap items-center gap-2 text-xs text-muted"><Badge tone={d.docType === 'Lease agreement' ? 'amber' : 'green'}>{d.docType}</Badge>{fileSize(d.size)} · uploaded {fmtDate(d.uploadedAt.slice(0, 10))}</span></span>
+            <span className="flex flex-wrap items-center gap-2 text-xs text-muted"><Badge tone={d.docType === 'Lease agreement' ? 'amber' : 'green'}>{landText(d.docType)}</Badge>{fileSize(d.size)} · uploaded {fmtDate(d.uploadedAt.slice(0, 10))}</span></span>
           <span className="flex flex-wrap gap-2">
             <button type="button" onClick={() => openDoc(d, 'view')} className={`${secondary} ${small}`}><Icon name="eye" size={16}/>View</button>
             <button type="button" onClick={() => openDoc(d, 'download')} className={`${secondary} ${small}`}><Icon name="download" size={16}/>Download</button>
@@ -118,7 +119,7 @@ export function LandFiles({ landId, onChanged }: { landId: number; onChanged: ()
     </section>
 
     <section className={`${card} p-5 sm:p-6`}>
-      {head('Land photographs', <label className={`${secondary} ${picker} ${busy ? 'pointer-events-none opacity-60' : ''}`}><input type="file" accept="image/*" multiple onChange={addPhotos} disabled={busy} className="sr-only"/><Icon name="camera" size={17}/>Add photos</label>)}
+      {head('Land photographs', <label className={`${secondary} ${picker} ${busy ? 'pointer-events-none opacity-60' : ''}`}><input type="file" accept="image/*" multiple onChange={addPhotos} disabled={busy} className="sr-only"/><Icon name="camera" size={17}/>Add Photos</label>)}
       {!data ? <p className="text-sm text-muted">Loading…</p> : data.photos.length === 0
         ? <p className="rounded-xl bg-[#f1f8ec] px-4 py-6 text-center text-sm text-muted">No photographs yet. Photos are optional.</p>
         : <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{data.photos.map(p => <li key={p.id} className="relative overflow-hidden rounded-xl border border-line">

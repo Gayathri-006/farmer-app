@@ -6,10 +6,18 @@ import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { migrate, pool } from './db.js'
 import { uploadsDir } from './photos.js'
-import { requireFarmer, requireMember } from './auth.js'
+import { requireFarmer, requireMember, requireAny, requireOperations } from './auth.js'
 import farmerAuthRouter from './farmerAuth.js'
 import { farmerLands, memberLands } from './lands.js'
 import router from './routes.js'
+import soilRouter from './soil.js'
+import { farmerWater, adminWater } from './water.js'
+import { farmerCrops, adminCrops } from './crops.js'
+import { productionRouter } from './production.js'
+import { protectionRouter } from './protection.js'
+import { adminReports } from './adminReports.js'
+import { operationsRouter } from './operations.js'
+import { aiRouter } from './aiReports.js'
 
 const app = express()
 app.disable('x-powered-by')
@@ -23,12 +31,34 @@ const allowedOrigins = [
 app.use(cors({ origin: (origin, cb) => cb(null, !origin || allowedOrigins.includes(origin)) }))
 // Normal requests are small. Photo uploads (…/photo) are parsed with a bigger limit inside lands.js.
 const smallJson = express.json({ limit: '100kb' })
-app.use((req, res, next) => (req.path.endsWith('/photo') ? next() : smallJson(req, res, next)))
+const soilUploadJson = express.json({ limit: '6mb' })
+app.use((req, res, next) => {
+  if (req.method==='POST' && req.path==='/api/production/documents') return next()
+  if (req.path.endsWith('/photo')) return next()
+  if (req.method==='POST' && req.path==='/api/my/protection/issues') return next()
+  if(req.method==='POST' && /^\/api\/my\/crop-management\/\d+\/photos$/.test(req.path)) return next()
+  if (req.method === 'POST' && /^\/api\/my\/water\/sources\/\d+\/photos$/.test(req.path)) return next()
+  if (['POST','PUT'].includes(req.method) && /^\/api\/my\/soil\/lands\/\d+\/documents(?:\/\d+)?$/.test(req.path)) return next()
+  return smallJson(req,res,next)
+})
 app.get('/api/health', (_req, res) => res.json({ ok: true }))
 // Uploaded photos. File names are random, so only people who were shown a photo can see its link.
 app.use('/api/uploads', express.static(uploadsDir, { maxAge: '7d', immutable: true, index: false, setHeaders: res => res.setHeader('X-Content-Type-Options', 'nosniff') }))
 
 app.use('/api', farmerAuthRouter)                    // farmer login + /session
+app.use('/api/my/soil', requireFarmer, (req, res, next) => {
+  if (['POST','PUT'].includes(req.method) && /^\/lands\/\d+\/documents(?:\/\d+)?$/.test(req.path)) return soilUploadJson(req,res,next)
+  next()
+}, soilRouter)
+app.use('/api/ai', requireAny, aiRouter)
+app.use('/api/operations', requireOperations, operationsRouter)
+app.use('/api/admin/reporting', requireMember, adminReports)
+app.use('/api/production', requireAny, productionRouter)
+app.use('/api/my/protection', requireFarmer, protectionRouter)
+app.use('/api/my/crop-management', requireFarmer, farmerCrops)
+app.use('/api/admin/crops', requireMember, adminCrops)
+app.use('/api/my/water', requireFarmer, farmerWater)
+app.use('/api/admin/water', requireMember, adminWater)
 app.use('/api/my', requireFarmer, farmerLands)       // a farmer's own lands and crops
 app.use('/api/lands', requireMember, memberLands)    // members can view all lands (read only)
 app.use('/api', router)                              // everything from the first version
@@ -42,6 +72,8 @@ if (fs.existsSync(dist)) {
 }
 
 app.use((err, _req, res, _next) => {
+  if (err.code === '23503') return res.status(409).json({ error: 'This record is linked to existing history and cannot be deleted.' })
+  if (err.type === 'entity.too.large') return res.status(413).json({ error: 'File or request is too large.' })
   console.error(err)
   res.status(err.type === 'entity.parse.failed' ? 400 : 500).json({ error: err.type === 'entity.parse.failed' ? 'Invalid request.' : 'Something went wrong on the server.' })
 })

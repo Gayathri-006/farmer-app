@@ -7,14 +7,14 @@
 
 @theme {
   --font-sans: 'Inter', system-ui, sans-serif;
-  --font-display: 'Inter', system-ui, sans-serif;
-  --color-ink: #111a16;
-  --color-muted: #465752;
-  --color-pine: #086834;
-  --color-green: #086834;
-  --color-forest: #073c22;
-  --color-mint: #e9f5e8;
-  --color-line: #d9e1d9;
+  --font-display: Georgia, 'Times New Roman', serif;
+  --color-ink: #23352a;
+  --color-muted: #526258;
+  --color-pine: #397133;
+  --color-green: #397133;
+  --color-forest: #203d2c;
+  --color-mint: #e7eedf;
+  --color-line: #dce3d5;
 
   --animate-brand: brand-in 1.45s cubic-bezier(.22, 1, .36, 1) both;
   --animate-progress: splash-progress 1.75s ease-out both;
@@ -36,7 +36,7 @@
 
 @layer base {
   html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-  body { background: #e5efe1; color: var(--color-ink); }
+  body { background: #f8f8f1; color: var(--color-ink); }
   button, summary { cursor: pointer; }
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
     outline: 2px solid currentColor;

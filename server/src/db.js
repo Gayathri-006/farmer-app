@@ -14,4 +14,8 @@ export const pool = new pg.Pool({
 export async function migrate() {
   const sql = fs.readFileSync(path.join(here, '..', 'schema.sql'), 'utf8')
   await pool.query(sql)
+  await pool.query(fs.readFileSync(path.join(here, '..', 'migrations', '001-production.sql'), 'utf8'))
+  await pool.query(fs.readFileSync(path.join(here, '..', 'migrations', '002-admin-reporting.sql'), 'utf8'))
+  await pool.query(fs.readFileSync(path.join(here, '..', 'migrations', '003-operations.sql'), 'utf8'))
+  await pool.query(fs.readFileSync(path.join(here, '..', 'migrations', '004-ai.sql'), 'utf8'))
 }

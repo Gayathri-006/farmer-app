@@ -9,7 +9,7 @@ type Auth = {
   farmer: FarmerSession | null
   ready: boolean
   login: (email: string, password: string) => Promise<void>
-  register: (fullName: string, email: string, password: string) => Promise<void>
+  register: (fullName: string, email: string, password: string) => Promise<boolean>
   farmerLogin: (farmerId: string, mobile: string) => Promise<void>
   logout: () => void
   setFarmerPhoto: (url: string | null) => void
@@ -37,8 +37,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const acceptMember = (r: { token: string; member: Member }) => { setToken(r.token); setFarmer(null); setMember(r.member) }
   const value: Auth = {
     member, farmer, ready,
-    login: async (email, password) => acceptMember(await api.post('/members/login', { email, password })),
-    register: async (fullName, email, password) => acceptMember(await api.post('/members/register', { fullName, email, password })),
+    login: async (email, password) => acceptMember(await api.post('/admins/login', { email, password })),
+    register: async (fullName, email, password) => { const r=await api.post<{token?:string;member?:Member;pending?:boolean;message?:string}>('/admins/register',{fullName,email,password}); if(r.pending)return false;if(!r.token||!r.member)throw new Error('Registration failed.');acceptMember({token:r.token,member:r.member});return true },
     farmerLogin: async (farmerId, mobile) => {
       const r = await api.post<{ token: string; farmer: FarmerSession }>('/farmer-auth/login', { farmerId, mobile })
       setToken(r.token); setMember(null); setFarmer(r.farmer)

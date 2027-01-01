@@ -22,9 +22,9 @@ export default function Dashboard() {
 
   return <div className="mx-auto w-full max-w-[1100px] space-y-6">
     <Hero>
-      <p className="flex items-center gap-2 text-sm font-semibold text-[#e0f5d5]"><Icon name="chart" size={16}/>{today()}</p>
+      <p className="flex items-center gap-2 text-sm font-semibold text-muted"><Icon name="chart" size={16}/>{today()}</p>
       <h1 className={`mt-3 ${heroTitle}`}>Hello, {member?.fullName.split(' ')[0]}!</h1>
-      <p className="mt-2 text-sm font-medium text-[#edf7ea] sm:text-base">An overview of the farmers registered in the portal.</p>
+      <p className="mt-2 text-sm font-medium text-muted sm:text-base">An overview of the farmers registered in the portal.</p>
     </Hero>
     {error && <Alert>{error}</Alert>}
     {!data && !error ? <Spinner/> : data && <>

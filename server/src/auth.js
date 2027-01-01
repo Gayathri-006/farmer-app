@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken'
 import { pool } from './db.js'
 
+if(process.env.NODE_ENV==='production' && (!process.env.JWT_SECRET || process.env.JWT_SECRET.length<32)) throw new Error('Set JWT_SECRET to a strong private secret before deploying.')
 const SECRET = process.env.JWT_SECRET || 'dev-only-secret-change-me'
 if (!process.env.JWT_SECRET) console.warn('⚠  JWT_SECRET is not set. Using an insecure development secret.')
 
@@ -20,7 +21,7 @@ function readToken(req) {
 const roleOf = payload => payload.role || 'member'
 
 async function loadMember(id) {
-  const { rows } = await pool.query('SELECT id, full_name, email FROM members WHERE id = $1', [id])
+  const { rows } = await pool.query('SELECT id, full_name, email, staff_role FROM members WHERE id = $1 AND staff_role <> \'pending\'', [id])
   return rows[0]
 }
 async function loadFarmer(farmerId) {
@@ -28,17 +29,18 @@ async function loadFarmer(farmerId) {
   return rows[0]
 }
 
-function guard(allowed) {
+function guard(allowed, staffAllowed = false) {
   return async (req, res, next) => {
     try {
       const payload = readToken(req)
       if (payload === null) return res.status(401).json({ error: 'Please log in.' })
       if (payload === false) return res.status(401).json({ error: 'Session expired. Please log in again.' })
       const role = roleOf(payload)
-      if (!allowed.includes(role)) return res.status(403).json({ error: role === 'farmer' ? 'This page is for members only.' : 'This page is for farmers only.' })
+      if (!allowed.includes(role)) return res.status(403).json({ error: role === 'farmer' ? 'This page is for administrators only.' : 'This page is for farmers only.' })
       if (role === 'member') {
         req.member = await loadMember(payload.sub)
-        if (!req.member) return res.status(401).json({ error: 'Account not found.' })
+        if (!req.member) return res.status(401).json({ error: 'Account not found or awaiting approval.' })
+        if (!staffAllowed && req.member.staff_role !== 'administrator') return res.status(403).json({ error: 'Administrator access required.' })
       } else {
         req.farmer = await loadFarmer(payload.sub)
         if (!req.farmer) return res.status(401).json({ error: 'Account not found.' })
@@ -51,3 +53,4 @@ function guard(allowed) {
 export const requireMember = guard(['member'])
 export const requireFarmer = guard(['farmer'])
 export const requireAny = guard(['member', 'farmer'])
+export const requireOperations = guard(['member','farmer'], true)

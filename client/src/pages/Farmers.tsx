@@ -1,13 +1,13 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { api, imgUrl, type Farmer } from '../api'
 import { go, href } from '../router'
-import { area, Badge, type Land } from '../lands'
+import { area, Badge, LandCard, type Land } from '../lands'
 import { Alert, card, Icon, inputStyle, PageTitle, primary, secondary, Spinner } from '../ui'
 import { Avatar, Hero } from '../brand'
 
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
 
-export const th = 'whitespace-nowrap bg-forest px-4 py-3 text-left text-xs font-bold tracking-wide text-white uppercase'
+export const th = 'agri-table-head whitespace-nowrap px-4 py-3 text-left text-xs font-bold tracking-wide uppercase'
 export const td = 'px-4 py-3 text-sm'
 
 /** Reusable farmer table. Clicking a row opens the farmer's detail page. */
@@ -123,13 +123,14 @@ export function FarmerDetail({ id }: { id: string }) {
         <div className="flex flex-wrap items-center gap-4">
           <Avatar name={f.fullName} size={72} src={imgUrl(f.photoUrl)}/>
           <div className="min-w-0 flex-1">
-            <p className="tabular text-sm font-bold tracking-wider text-[#cdeec0]">{f.farmerId}</p>
+            <p className="tabular text-sm font-bold tracking-wider text-muted">{f.farmerId}</p>
             <h1 className="text-[26px] leading-tight font-extrabold tracking-tight wrap-anywhere sm:text-[30px]">{f.fullName}</h1>
-            <p className="text-sm text-[#edf7ea]">Registered on {fmtDate(f.registeredAt)}</p>
+            <p className="text-sm text-muted">Registered on {fmtDate(f.registeredAt)}</p>
           </div>
-          <div className="sm:text-right"><p className="text-xs font-bold tracking-wide text-[#cdeec0] uppercase">Primary crop</p><p className="text-lg font-extrabold">{f.primaryCrop}</p></div>
+          <div className="sm:text-right"><p className="text-xs font-bold tracking-wide text-muted uppercase">Primary crop</p><p className="text-lg font-extrabold">{f.primaryCrop}</p></div>
         </div>
       </Hero>
+      <div className="flex flex-wrap gap-2"><a className={secondary} href={href("/reports/activity?farmer_id="+encodeURIComponent(f.farmerId))}>Activity monitoring</a><a className={secondary} href={href("/reports/crops?farmer_id="+encodeURIComponent(f.farmerId))}>Crop reports</a><a className={secondary} href={href("/reports/water?farmer_id="+encodeURIComponent(f.farmerId))}>Water reports</a><a className={secondary} href={href("/reports/harvest?farmer_id="+encodeURIComponent(f.farmerId))}>Production reports</a></div>
       <div className="grid gap-5 lg:grid-cols-2">
         <Group title="Personal information">
           <Item label="Full name" value={f.fullName}/><Item label="Gender" value={f.gender}/>
@@ -146,9 +147,9 @@ export function FarmerDetail({ id }: { id: string }) {
         <Item label="Taluk" value={f.taluk}/><Item label="Village" value={f.village}/>
         <Item label="Address" value={f.address} full/>
       </Group>
-      <section className={`${card} overflow-x-auto`}>
+      <section className={`${card} relative overflow-x-auto`}>
         <div className="flex items-center justify-between px-5 pt-5 sm:px-6"><h2 className="text-base font-extrabold text-forest">Lands &amp; crops</h2><span className="text-sm text-muted">{lands ? `${lands.length} ${lands.length === 1 ? 'land' : 'lands'}` : ''}</span></div>
-        {!lands ? <Spinner/> : lands.length === 0 ? <p className="px-6 py-8 text-center text-sm text-muted">This farmer has not added any land details yet.</p> : <table className="mt-3 w-full min-w-[720px] border-collapse">
+        {!lands ? <Spinner/> : lands.length === 0 ? <p className="px-6 py-8 text-center text-sm text-muted">This farmer has not added any land details yet.</p> : <><div className="agri-mobile-only grid gap-3 p-4">{lands.map(l=><LandCard key={l.id} land={l} to={"/lands/"+l.id}/>)}</div><div className="agri-desktop-only agri-table-wrap mt-3"><table className="w-full min-w-[720px] border-collapse">
           <thead><tr><th className={th}>Land</th><th className={th}>Ownership</th><th className={`${th} text-right`}>Total area</th><th className={th}>Crops</th><th className={th}><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>{lands.map(l => <tr key={l.id} onClick={() => go('/lands/' + l.id)} className="cursor-pointer border-t border-line transition-colors hover:bg-[#f1f8ec]">
             <td className={`${td} font-semibold`}>{l.landName}<span className="block text-xs font-normal text-muted">Survey {l.surveyNumber} · {l.village}</span></td>
@@ -157,7 +158,7 @@ export function FarmerDetail({ id }: { id: string }) {
             <td className={td}>{l.cropNames || <span className="text-muted">—</span>}</td>
             <td className={td}><a href={href('/lands/' + l.id)} onClick={e => e.stopPropagation()} className="font-bold whitespace-nowrap text-pine hover:underline">View</a></td>
           </tr>)}</tbody>
-        </table>}
+        </table></div></>}
       </section>
     </>}
   </div>

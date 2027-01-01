@@ -1,0 +1,472 @@
+/* IFAMES authentication layout.
+   All styles are scoped to authentication screens. */
+
+.auth-design > .agri-auth-shell {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  min-height: 100dvh;
+  width: 100%;
+  background: var(--paper, #f8f8f1);
+}
+
+.auth-design > .agri-auth-shell > .agri-auth-visual {
+  position: relative;
+  inset: auto;
+  align-self: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 0 !important;
+  padding: 22px 16px 10px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.auth-design .agri-auth-visual::after,
+.auth-design .agri-auth-caption {
+  display: none;
+}
+
+/* IFAMES branding */
+
+.auth-design .agri-auth-brand {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--serif, Georgia, serif);
+  font-size: 31px;
+  font-weight: 400;
+  color: var(--deep, #203d2c);
+}
+
+.auth-design > .agri-auth-shell > .agri-auth-content {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 20px 34px;
+}
+
+/* Prevent duplicate logos */
+
+.auth-design .agri-auth-content div:has(> .agri-wordmark) {
+  display: none;
+}
+
+/* Login, registration and success cards */
+
+.auth-design .agri-auth-content > section:not(.agri-welcome) {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 520px;
+  min-width: 0;
+  padding: clamp(18px, 4vw, 34px);
+  border: 1px solid var(--edge, #dce3d5);
+  border-radius: 14px;
+  background: var(--surface, #fffefa);
+  box-shadow: 0 6px 26px #203d2c0b;
+}
+
+.auth-design .agri-auth-content > section > h1,
+.auth-design .agri-auth-content > section > div > h1 {
+  font-family: var(--serif, Georgia, serif);
+  font-weight: 400;
+  color: var(--deep, #203d2c);
+  line-height: 1.15;
+}
+
+.auth-design .agri-auth-content > section > p {
+  margin-inline: auto;
+}
+
+.auth-design .agri-auth-content .agri-primary,
+.auth-design .agri-auth-content .agri-secondary {
+  min-height: 48px;
+  font-family: var(--font-sans, Inter, sans-serif);
+  font-weight: 600;
+}
+
+/* Existing farmer registration form */
+
+.auth-design .agri-auth-wide .agri-auth-content > section {
+  max-width: 920px;
+}
+
+.auth-design .agri-auth-wide .agri-auth-content > section > h1 {
+  text-align: center;
+}
+
+.auth-design .agri-auth-wide .agri-auth-content > section > p {
+  text-align: center;
+}
+
+.auth-design .agri-registration-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.auth-design .agri-registration-grid > * {
+  margin-block: 0 !important;
+  min-width: 0;
+}
+
+.auth-design .agri-registration-grid fieldset {
+  background: var(--surface, #fffefa);
+  box-shadow: none;
+}
+
+.auth-design .agri-registration-grid legend {
+  background: var(--sage, #e7eedf);
+}
+
+/* Welcome screen */
+
+.auth-design > .agri-auth-shell:has(.agri-welcome) {
+  grid-template-rows: auto;
+}
+
+.auth-design > .agri-auth-shell:has(.agri-welcome)
+  > .agri-auth-visual {
+  display: none;
+}
+
+.agri-welcome {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.agri-welcome-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--serif, Georgia, serif);
+  font-size: clamp(29px, 5vw, 39px);
+  color: var(--deep, #203d2c);
+  letter-spacing: -.035em;
+  font-weight: 400;
+}
+
+.agri-welcome-copy {
+  margin: 30px 0 25px;
+}
+
+.auth-design .agri-welcome h1 {
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+}
+
+.agri-welcome-copy p {
+  margin-top: 12px;
+  color: #526258;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.agri-welcome-mobile-photo {
+  display: block;
+  width: 100%;
+  height: clamp(150px, 28vh, 245px);
+  border-radius: 14px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.agri-welcome-actions {
+  display: grid;
+  gap: 12px;
+  max-width: 400px;
+  margin: 24px auto 0;
+}
+
+.auth-design .agri-welcome-actions > a {
+  min-height: 54px;
+}
+
+/* Mobile authentication */
+
+@media (max-width: 767px) {
+  .auth-design > .agri-auth-shell {
+    align-content: start;
+  }
+}
+
+.auth-design .agri-auth-visual > .agri-auth-photo {
+  display: block;
+  position: static;
+  width: min(100%, 520px);
+  height: clamp(100px, 18vh, 180px);
+  margin-top: 18px;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: center;
+  z-index: auto;
+  order: 2;
+}
+
+.auth-design .agri-auth-wide
+  .agri-auth-visual > .agri-auth-photo {
+  height: 105px;
+}
+
+/* Capacitor native layout */
+
+html.native .auth-design > .agri-auth-shell {
+  align-content: start;
+}
+
+@media (max-width: 767px) {
+  .auth-design .agri-registration-grid fieldset > .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth-design .agri-registration-grid fieldset > .grid > * {
+    grid-column: auto;
+  }
+}
+
+html.native .auth-design
+  .agri-registration-grid fieldset > .grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html.native .auth-design
+  .agri-registration-grid fieldset > .grid > * {
+  grid-column: auto;
+}
+
+/* Desktop website layout */
+
+@media (min-width: 768px) {
+
+  html:not(.native) .auth-design > .agri-auth-shell {
+    align-content: center;
+    padding-block: 24px;
+  }
+
+  html:not(.native) .auth-design > .agri-auth-shell
+    > .agri-auth-visual {
+    padding: 0 24px 12px;
+  }
+
+  /* No images on desktop login or registration */
+
+  html:not(.native) .auth-design
+    .agri-auth-visual > .agri-auth-photo {
+    display: none;
+  }
+
+  html:not(.native) .auth-design > .agri-auth-shell
+    > .agri-auth-content {
+    padding: 12px 32px 28px;
+  }
+
+  /* Half-and-half welcome page only */
+
+  html:not(.native) .auth-design
+    > .agri-auth-shell:has(.agri-welcome) {
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(100dvh, auto);
+    align-items: stretch;
+    padding: 0;
+  }
+
+  html:not(.native) .auth-design
+    > .agri-auth-shell:has(.agri-welcome)
+    > .agri-auth-visual {
+
+    display: block;
+    min-height: 100% !important;
+    padding: 0;
+    background: #e7eedf;
+  }
+
+  html:not(.native) .auth-design
+    .agri-auth-shell:has(.agri-welcome)
+    .agri-auth-visual > .agri-auth-photo {
+
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* The welcome screen already has its own logo */
+
+  html:not(.native) .auth-design
+    .agri-auth-shell:has(.agri-welcome)
+    .agri-auth-visual > .agri-auth-brand {
+
+    display: none;
+  }
+
+  html:not(.native) .auth-design
+    .agri-welcome-mobile-photo {
+
+    display: none;
+  }
+
+  html:not(.native) .auth-design
+    .agri-auth-shell:has(.agri-welcome)
+    > .agri-auth-content {
+
+    padding: 42px clamp(24px, 5vw, 80px);
+  }
+
+  html:not(.native) .auth-design .agri-welcome-copy {
+    margin-top: 38px;
+  }
+
+  /* Wider member registration form */
+
+  html:not(.native) .auth-design
+    .agri-auth-content > section:has(#confirm) {
+
+    max-width: 670px;
+  }
+
+  html:not(.native) .auth-design
+    .agri-auth-content > section:has(#confirm) > form {
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+  }
+
+  html:not(.native) .auth-design
+    .agri-auth-content > section:has(#confirm)
+    > form > button,
+
+  html:not(.native) .auth-design
+    .agri-auth-content > section:has(#confirm)
+    > form > [role="alert"] {
+
+    grid-column: 1 / -1;
+  }
+}
+
+/* Preserve the existing green leaf mark when
+   the shared banner logo is hidden. */
+
+.agri-welcome-brand svg path[fill="url(#leaf-main)"] {
+  fill: #25832a;
+}
+
+.agri-welcome-brand svg path[fill="url(#leaf-side)"] {
+  fill: #5daa2b;
+}
+
+.auth-design .agri-auth-content
+  .agri-welcome-actions > a {
+
+  min-height: 54px;
+}
+
+/* IFAMES – text-only wordmark and sponsor lockup. */
+.agri-lockup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(100%, 320px);
+  min-width: 0;
+  color: var(--deep, #203d2c);
+  line-height: 1;
+}
+.agri-lockup .agri-brand-name {
+  font-family: var(--serif, Fraunces, Georgia, serif);
+  font-weight: 700;
+  font-size: clamp(34px, 4vw, 48px);
+  letter-spacing: -.04em;
+  text-align: center;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+.agri-lockup .agri-powered {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-left: auto;
+  width: max-content;
+  max-width: 100%;
+  padding-top: 2px;
+  white-space: nowrap;
+}
+.agri-lockup .agri-powered-label {
+  font: 400 12px/1.25 Inter, system-ui, sans-serif;
+  letter-spacing: 0;
+  color: #526258;
+}
+.agri-lockup .agri-sponsor-logo {
+  width: 152px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 1;
+}
+.agri-lockup-auth { margin-inline: auto; }
+.agri-lockup-auth .agri-powered { margin-right: 0; }
+.agri-lockup-side { width: 100%; }
+.agri-lockup-side .agri-brand-name { font-size: 32px; text-align: left; }
+.agri-lockup-side .agri-sponsor-logo { width: 114px; }
+.agri-lockup-side .agri-powered-label { font-size: 10px; }
+.agri-lockup-side .agri-powered { gap: 5px; }
+.agri-lockup-mobile { width: 170px; }
+.agri-lockup-mobile .agri-brand-name { font-size: 27px; text-align: left; }
+.agri-lockup-mobile .agri-powered { gap: 4px; padding-top: 0; }
+.agri-lockup-mobile .agri-powered-label { font-size: 9px; }
+.agri-lockup-mobile .agri-sponsor-logo { width: 94px; }
+.agri-lockup-mobile .agri-powered { margin-right: 0; }
+.agri-desktop-brand { display: block; width: 100%; padding: 7px 1px 10px; margin-bottom: 14px; }
+.agri-drawer-brand { width: 100%; padding: 19px 64px 0 14px; }
+.agri-drawer-brand .agri-lockup-side { max-width: 235px; }
+.agri-sidebar-hero .agri-drawer-brand { position: relative; z-index: 1; }
+.agri-sidebar-hero .agri-drawer-brand + .agri-drawer-profile { padding-top: 16px; }
+.agri-sidebar-hero .agri-drawer-profile:empty { display:none; }
+.agri-brand-block { display: flex; flex-direction: column; align-items: center; margin: 0 auto 18px; width: 100%; }
+.agri-brand-block .agri-brand-tagline { margin: 13px 0 0; font-size: 13px; color: #526258; text-align: center; }
+.agri-welcome-brand { width: 100%; }
+.agri-welcome-brand .agri-lockup { margin-inline: auto; }
+.auth-design > .agri-auth-shell:not(:has(.agri-welcome)) { grid-template-columns: minmax(0,1fr); grid-template-rows: auto; align-content: center; }
+.auth-design > .agri-auth-shell:not(:has(.agri-welcome)) > .agri-auth-visual { display: none; }
+.auth-design .agri-auth-content .agri-brand-block { display: flex; }
+.agri-splash-content { max-width: calc(100vw - 30px); }
+.agri-splash-content .agri-lockup { width: min(100%,320px); }
+@media (max-width: 479px) {
+  .agri-lockup-auth { width: min(100%, 280px); }
+  .agri-lockup-auth .agri-brand-name { font-size: 39px; }
+  .agri-lockup-auth .agri-sponsor-logo { width: 126px; }
+  .agri-lockup-auth .agri-powered-label { font-size: 11px; }
+  .header-inner { gap: 4px; padding-inline: 8px; }
+  .header-inner > div:first-child { gap: 0; flex: 1; min-width: 0; }
+  .header-inner > div:last-child { gap: 5px; }
+  .header-inner .mobile-brand { max-width: 170px; min-width: 0; flex: 1; }
+  .agri-lockup-mobile { width: 100%; gap: 4px; }
+  .agri-lockup-mobile .agri-brand-name { font-size: clamp(20px, 6.6vw, 26px); }
+  .agri-lockup-mobile .agri-powered { gap: 3px; }
+  .agri-lockup-mobile .agri-powered-label { font-size: 8px; }
+  .agri-lockup-mobile .agri-sponsor-logo { width: clamp(60px, 24vw, 94px); min-width: 48px; }
+}
+@media (max-width: 370px) {
+  /* A second row on very narrow screens with Back + Menu prevents clipping. */
+  .header-inner:has(button[aria-label="Go back"]) > div:first-child { flex-wrap: wrap; }
+  .header-inner:has(button[aria-label="Go back"]) .mobile-brand { flex-basis: 100%; max-width: 170px; padding-block: 3px; }
+}
+
+/* Keep the sponsor legible on light photographic backgrounds. */
+.agri-drawer-brand .agri-lockup { padding: 6px; border-radius: 8px; background: rgba(255,255,250,.84); }
+.agri-welcome-brand .agri-lockup .agri-brand-name { font-size: clamp(38px, 4vw, 48px); }

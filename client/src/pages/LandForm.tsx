@@ -5,7 +5,7 @@ import {
   AREA_UNITS, areaEquivalent, DOCUMENT_TYPES, grid, group, IRRIGATION_SOURCES, LAND_TENURES, LAND_TYPES, LEASE_TYPES, legend, OWNERSHIP_TYPES,
   RISK_LEVELS, ROAD_ACCESS, SelectInput, SLOPES, SOIL_TYPES, Steps, TextAreaInput, TextInput, WATER_ACCESS, WATER_AVAILABILITY, type Land,
 } from '../lands'
-import { Alert, Icon, primary, secondary, Spinner } from '../ui'
+import { Alert, Icon, PageTitle, primary, secondary, Spinner } from '../ui'
 import { PhotoPicker } from '../photo'
 import { DocumentPicker, uploadDoc, type PendingDoc } from '../landFiles'
 
@@ -89,10 +89,9 @@ export default function LandForm({ id }: { id?: number }) {
 
   return <section className="mx-auto w-full max-w-[920px]">
     <Steps step={1}/>
-    <h1 className="mt-5 text-[28px] leading-tight font-extrabold tracking-tight text-forest sm:text-[32px]">{editing ? 'Edit Land Details' : 'Add Land Details'}</h1>
-    <p className="mt-3 max-w-[560px] text-base leading-relaxed text-muted">Tell us about this piece of land. In the next step you will add the crops grown on it.</p>
+    <PageTitle eyebrow="My lands" title={editing ? 'Edit Land Details' : 'Add Land Details'} photo="field.jpg">Tell us about this piece of land. In the next step you will add the crops grown on it.</PageTitle>
 
-    <form onSubmit={submit} className="mt-7 space-y-4">
+    <form onSubmit={submit} className="agri-land-editor agri-editor-grid mt-7 space-y-4">
       <fieldset className={group}><legend className={legend}>How do you hold this land?</legend>
         <div className="grid gap-4 md:grid-cols-2">{LAND_TENURES.map(t => choice(t.value, t.title, t.text))}</div>
       </fieldset>
